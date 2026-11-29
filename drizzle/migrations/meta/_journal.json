@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1795966115162,
+      "tag": "0000_task_logs_accounts_and_weekly_archives",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1795966187632,
+      "tag": "0001_task_logs_owner_setup_rate_limit",
+      "breakpoints": true
+    }
+  ]
+}
