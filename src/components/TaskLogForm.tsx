@@ -27,7 +27,7 @@ export default function TaskLogForm({ initial, readOnly = false, onSave }: Props
     e.preventDefault(); const result = dutiesSchema.safeParse(draft);
     if (!result.success) { setError(result.error.issues[0]?.message || 'Check your duty values.'); return; }
     setBusy(true); setError('');
-    try { await onSave(result.data); setSaved(true); } catch (err) { setError(err instanceof Error ? err.message : 'Unable to save log.'); } finally { setBusy(false); }
+    try { await onSave({ ...draft }); setSaved(true); } catch (err) { setError(err instanceof Error ? err.message : 'Unable to save log.'); } finally { setBusy(false); }
   }
   return <form onSubmit={save} className="space-y-7">
     <fieldset disabled={readOnly || busy} className="space-y-6">

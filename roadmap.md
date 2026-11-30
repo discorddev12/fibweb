@@ -7,7 +7,7 @@ Live promotions were not executed during verification to avoid changing an offic
 
 # Task Logs
 - [ ] Prepare weekly duties form and test targets: 1 event, 4.5 hours, 2 trainings.
-- [ ] Add approved-member accounts with usernames and owner-only administrator permissions (awaiting login choice and admin username).
+- [ ] Add approved-member username-only accounts and owner-only administrator permissions for exorcist.aaron.
 - [ ] Add private member logs and admin approval, editing, review marks, notes, and soft removal.
-- [ ] Add Friday-to-Friday periods and permanent archives (awaiting timezone).
+- [ ] Add Friday-to-Friday periods in Central European time and permanent archives.
 - [ ] Verify member isolation, pending-account restrictions, admin actions, and weekly archive flow.

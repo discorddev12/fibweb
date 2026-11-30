@@ -113,6 +113,21 @@ export type Database = {
         }
         Relationships: []
       }
+      task_log_owner_claims: {
+        Row: {
+          expires_at: string
+          token: string
+        }
+        Insert: {
+          expires_at?: string
+          token: string
+        }
+        Update: {
+          expires_at?: string
+          token?: string
+        }
+        Relationships: []
+      }
       task_log_setup_limits: {
         Row: {
           attempts: number

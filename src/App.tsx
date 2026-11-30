@@ -10,6 +10,7 @@ import Media from "./pages/Media";
 import Join from "./pages/Join";
 import SecondDept from "./pages/SecondDept";
 import HighCommandInfo from "./pages/HighCommandInfo";
+import TaskLogs from "./pages/TaskLogs";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,7 @@ const App = () => (
           <Route path="/join" element={<Join />} />
           <Route path="/2nd-dep" element={<SecondDept />} />
           <Route path="/high-command-info" element={<HighCommandInfo />} />
+          <Route path="/task-logs" element={<TaskLogs />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </BrowserRouter>

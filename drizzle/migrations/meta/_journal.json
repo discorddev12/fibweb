@@ -15,6 +15,13 @@
       "when": 1795966187632,
       "tag": "0001_task_logs_owner_setup_rate_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796051264155,
+      "tag": "0002_task_logs_single_use_owner_claim",
+      "breakpoints": true
     }
   ]
 }

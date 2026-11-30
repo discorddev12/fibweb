@@ -32,11 +32,16 @@ Deno.serve(async req => {
     if (limitError) throw limitError;
     if (!allowed) return reply({ error: 'Too many attempts. Try again in ten minutes.' }, 429);
     if (!await matches(parsed.data.password, secret)) return reply({ error: 'Invalid username or password.' }, 401);
+    const claim = crypto.randomUUID();
+    const { error: claimError } = await admin.from('task_log_owner_claims').insert({ token: claim });
+    if (claimError) throw claimError;
     const { error } = await admin.auth.admin.createUser({
       email: usernameEmail(ADMIN_USERNAME), password: parsed.data.password, email_confirm: true,
-      user_metadata: { username: ADMIN_USERNAME }, app_metadata: { task_log_owner: true },
+      user_metadata: { username: ADMIN_USERNAME, _owner_claim: claim },
     });
     if (error) {
+      await admin.from('task_log_owner_claims').delete().eq('token', claim);
+      console.error('Owner creation rejected', { code: error.code, status: error.status, name: error.name });
       const { data: raced } = await admin.from('profiles').select('id').eq('username', ADMIN_USERNAME).maybeSingle();
       if (!raced) return reply({ error: 'Owner account setup failed. Check the configured password meets account requirements.' }, 400);
     }
