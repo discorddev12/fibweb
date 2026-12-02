@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { Tables } from '@/integrations/supabase/types';
-export { ADMIN_USERNAME, TASK_TARGETS, TASK_TIMEZONE, taskWeek, weekEnd, emptyDuties, meetsTargets, normalizeUsername, usernameEmail, validUsername } from '../../supabase/functions/_shared/task-logs.js';
+export { ADMIN_USERNAME, TASK_TARGETS, TASK_TIMEZONE, taskWeek, weekEnd, emptyDuties, meetsTargets, performanceFlag, normalizeUsername, usernameEmail, validUsername } from '../../supabase/functions/_shared/task-logs.js';
 
 export type TaskLog = Tables<'task_logs'>;
 export type TaskProfile = Tables<'profiles'>;

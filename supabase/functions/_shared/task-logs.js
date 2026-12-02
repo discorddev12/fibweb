@@ -37,3 +37,10 @@ export function emptyDuties() {
 export function meetsTargets(log) {
   return log.events >= TASK_TARGETS.events && log.hours >= TASK_TARGETS.hours && log.trainings >= TASK_TARGETS.trainings;
 }
+// Performance flag: 'below' misses any target, 'standout' meets every target
+// and averages at least 150% across them, otherwise 'met'.
+export function performanceFlag(log) {
+  if (!meetsTargets(log)) return 'below';
+  const ratio = (log.events / TASK_TARGETS.events + log.hours / TASK_TARGETS.hours + log.trainings / TASK_TARGETS.trainings) / 3;
+  return ratio >= 1.5 ? 'standout' : 'met';
+}
