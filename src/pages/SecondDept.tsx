@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Lock } from "lucide-react";
 import Layout from "@/components/Layout";
+import { Button } from "@/components/ui/button";
 
 const PASS = "fib2nd";
 
@@ -51,12 +52,16 @@ const FIB: Rank[] = [
   ),
 ];
 
-const DEPTS: Record<string, Rank[]> = {
+export const DEPTS: Record<string, Rank[]> = {
   BCSO: mk(["Colonel"], ["Lieutenant Colonel", "Major", "Captain", "Lieutenant", "Master Sergeant", "Staff Sergeant", "First Sergeant"], ["Corporal", "Lance Corporal", "Junior Corporal", "Senior Deputy", "Deputy First Class", "Probationary Deputy"]),
   LSPD: mk(["Major"], ["Lieutenant Major", "Captain", "Lieutenant", "Watch Commander", "Staff Sergeant", "Sergeant"], ["Corporal", "Senior Officer", "Patrol Officer II", "Patrol Officer I", "Probationary Officer"]),
   PBPD: mk(["Major"], ["Captain", "Lieutenant", "Sergeant First Class"], ["Staff Sergeant", "Sergeant", "Corporal", "Master Officer", "Senior Officer", "Officer", "Probationary Officer"]),
   SAHP: mk(["Lt. Colonel"], ["Major", "Captain", "Lieutenant", "Deputy Lieutenant", "Staff Sergeant", "Sergeant"], ["Master Corporal", "Corporal", "Master Officer", "Officer III", "Officer II", "Officer I"]),
   SAST: mk(["Sergeant Commander"], ["Commander", "Major", "Captain", "Lieutenant", "Sergeant First Class", "Corporal"], ["Master Trooper", "Senior Trooper", "Trooper First Class", "Trooper", "Probationary Trooper"]),
+  SSPD: [
+    ...mk(["Colonel"], ["Staff Sergeant", "Sergeant", "Specialist"], ["Corporal", "Sr. Officer", "Officer III", "Officer II", "Officer I", "Jr. Officer", "Probationary Officer"]),
+    { name: "Reserve Officer", tier: "locked" },
+  ],
 };
 
 const TIER_CLS: Record<Tier, string> = {
@@ -79,7 +84,8 @@ const RULES = [
 function RankSheet() {
   const [sel, setSel] = useState<{ dept: string; rank: Rank } | null>(null);
   const probationary = sel?.rank.name.toLowerCase().includes("probationary");
-  const results = sel && !probationary ? FIB.filter((r) => r.tier === sel.rank.tier) : [];
+  const retired = sel?.dept === "SSPD" && sel.rank.name === "Reserve Officer";
+  const results = sel && !probationary && !retired ? FIB.filter((r) => r.tier === sel.rank.tier) : [];
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10">
@@ -90,7 +96,7 @@ function RankSheet() {
       </header>
 
       <section className="grid gap-6 lg:grid-cols-[1fr_340px]">
-        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
           {Object.entries(DEPTS).map(([dept, ranks]) => (
             <div key={dept} className="rounded-lg border bg-card p-2">
               <h2 className="font-bold text-xl text-center py-1 tracking-wider">{dept}</h2>
@@ -98,13 +104,15 @@ function RankSheet() {
                 {ranks.map((r) => {
                   const active = sel?.dept === dept && sel.rank.name === r.name;
                   return (
-                    <button
+                    <Button
+                      variant="ghost"
                       key={r.name}
+                      aria-pressed={active}
                       onClick={() => setSel({ dept, rank: r })}
-                      className={`${TIER_CLS[r.tier]} rounded px-2 py-1.5 text-sm font-semibold transition hover:brightness-125 ${active ? "ring-2 ring-primary ring-offset-2 ring-offset-card" : ""}`}
+                      className={`${TIER_CLS[r.tier]} h-auto min-h-9 whitespace-normal rounded px-2 py-1.5 text-sm font-semibold transition hover:brightness-125 ${active ? "ring-2 ring-primary ring-offset-2 ring-offset-card" : ""}`}
                     >
                       {r.name}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
@@ -120,7 +128,9 @@ function RankSheet() {
               <p className="mt-3 text-sm text-muted-foreground">Transferring from</p>
               <p className="font-semibold">{sel.dept} — {sel.rank.name}</p>
               <span className={`${TIER_CLS[sel.rank.tier]} inline-block mt-2 rounded px-2 py-0.5 text-xs font-bold`}>{TIER_LABEL[sel.rank.tier]}</span>
-              {probationary ? (
+              {retired ? (
+                <p className="mt-4 rounded border border-border bg-muted p-3 text-sm">Reserve Officer is a retired rank, not an active transfer rank.</p>
+              ) : probationary ? (
                 <p className="mt-4 rounded border border-destructive bg-muted p-3 text-sm">Probationary units are <b>not eligible</b> to open a 2nd Department ticket.</p>
               ) : (
                 <div className="mt-4 flex flex-col gap-1.5">
