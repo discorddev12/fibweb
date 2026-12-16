@@ -10,7 +10,6 @@ const navLinks = [
   { label: "Media", path: "/media" },
   { label: "Join FIB", path: "/join" },
   { label: "2nd Dep", path: "/2nd-dep" },
-  { label: "High Command Info", path: "/high-command-info" },
   { label: "Task Logs", path: "/task-logs" },
 ];
 
