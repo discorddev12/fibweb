@@ -57,7 +57,7 @@ export const DEPTS: Record<string, Rank[]> = {
   LSPD: mk(["Major"], ["Lieutenant Major", "Captain", "Lieutenant", "Watch Commander", "Staff Sergeant", "Sergeant"], ["Corporal", "Senior Officer", "Patrol Officer II", "Patrol Officer I", "Probationary Officer"]),
   PBPD: mk(["Major"], ["Captain", "Lieutenant", "Sergeant First Class"], ["Staff Sergeant", "Sergeant", "Corporal", "Master Officer", "Senior Officer", "Officer", "Probationary Officer"]),
   SAHP: mk(["Lt. Colonel"], ["Major", "Captain", "Lieutenant", "Deputy Lieutenant", "Staff Sergeant", "Sergeant"], ["Master Corporal", "Corporal", "Master Officer", "Officer III", "Officer II", "Officer I"]),
-  SAST: mk(["Sergeant Commander"], ["Commander", "Major", "Captain", "Lieutenant", "Sergeant First Class", "Corporal"], ["Master Trooper", "Senior Trooper", "Trooper First Class", "Trooper", "Probationary Trooper"]),
+  SAST: mk(["Sergeant Commander"], ["Commander", "Major", "Captain", "Lieutenant", "Sergeant First Class"], ["Corporal", "Master Trooper", "Senior Trooper", "Trooper First Class", "Trooper", "Probationary Trooper"]),
   SSPD: [
     ...mk(["Colonel"], ["Staff Sergeant", "Sergeant", "Specialist"], ["Corporal", "Sr. Officer", "Officer III", "Officer II", "Officer I", "Jr. Officer", "Probationary Officer"]),
     { name: "Reserve Officer", tier: "locked" },
