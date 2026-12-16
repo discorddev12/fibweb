@@ -1,5 +1,6 @@
 # High Command Info
-- [x] Page removed at your request; nav link and route deleted.
+- [x] Page, nav link, route, promotions tool code, shared roster module, test, and Cloud function removed.
+- [ ] Decide whether to delete the leftover access password and session key secrets.
 
 # Task Logs
 - [x] Prepare weekly duties form and test targets: 1 event, 4.5 hours, 2 trainings.
