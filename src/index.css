@@ -34,6 +34,9 @@
     --input: 220 20% 20%;
     --ring: 215 12% 72%;
 
+    --success: 145 55% 62%;
+    --info: 213 90% 72%;
+    --task-highlight: 42 84% 66%;
     --radius: 0.5rem;
 
     --gold: 215 12% 72%;
@@ -107,3 +110,55 @@
 .tier-super { background: oklch(0.52 0.2 25); color: oklch(0.98 0 0); }
 .tier-officer { background: oklch(0.5 0.22 262); color: oklch(0.98 0 0); }
 .tier-locked { background: oklch(0.82 0.13 85); color: oklch(0.15 0.02 260); }
+
+@layer components {
+  .task-hud { @apply flex min-h-[680px] overflow-hidden rounded-xl border border-border bg-background font-sans shadow-2xl; --primary: var(--task-highlight); --ring: var(--task-highlight); --muted-foreground: 215 15% 68%; }
+  .task-hud h1, .task-hud h2, .task-hud h3 { font-family: Inter, sans-serif; }
+  .task-sidebar { @apply flex w-52 shrink-0 flex-col border-r border-border bg-background; }
+  .task-brand { @apply flex h-24 items-center gap-3 border-b border-border px-4; }
+  .task-brand img { @apply h-11 w-11 object-contain; }
+  .task-brand strong { @apply block text-sm; }
+  .task-brand span { @apply mt-1 block text-[11px] text-muted-foreground; }
+  .task-navigation { @apply space-y-1 p-3; }
+  .task-navigation button { @apply flex min-h-10 w-full items-center gap-3 rounded-md border border-transparent px-3 py-2 text-left text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground; }
+  .task-navigation button[aria-current="page"] { @apply border-primary/30 bg-primary/15 text-foreground; box-shadow: inset 2px 0 hsl(var(--primary)); }
+  .task-sidebar-footer { @apply mt-auto flex items-center gap-2 border-t border-border p-3; }
+  .task-avatar { @apply flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-secondary text-sm font-semibold text-foreground; }
+  .task-avatar-small { @apply h-8 w-8 text-xs; }
+  .task-role { @apply mt-1 inline-block rounded bg-primary/15 px-2 py-0.5 text-[9px] font-bold text-primary; }
+  .task-topbar { @apply flex min-h-24 flex-wrap items-center justify-between gap-4 border-b border-border px-5 py-4; background: linear-gradient(120deg, hsl(var(--card)), hsl(var(--background))); }
+  .task-topbar h1 { @apply text-2xl font-bold tracking-tight; }
+  .task-topbar p { @apply mt-1 text-xs text-muted-foreground; }
+  .task-content { @apply space-y-4 p-4 lg:p-5; }
+  .task-stats { @apply grid grid-cols-2 gap-2 xl:grid-cols-3 2xl:grid-cols-6; }
+  .task-stat { @apply flex items-start gap-3 rounded-lg border border-border bg-card/60 p-3 text-left transition-colors hover:border-primary/40; }
+  .task-stat p { @apply text-[10px] text-muted-foreground; }
+  .task-stat strong { @apply mt-0.5 block text-xl font-bold; }
+  .task-stat div > span { @apply mt-1 block text-[9px] text-muted-foreground; }
+  .task-stat-icon { @apply flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-info/10 text-info; }
+  .task-stat-tone-2, .task-stat-tone-5 { @apply bg-success/10 text-success; }
+  .task-stat-tone-3 { @apply bg-primary/10 text-primary; }
+  .task-stat-tone-4 { @apply bg-destructive/10 text-destructive; }
+  .task-period { @apply flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-card/40 px-4 py-3; }
+  .task-panel { @apply rounded-lg border border-border bg-card/40; }
+  .task-member { @apply flex flex-wrap items-center gap-3 rounded-lg border border-border bg-card/60 p-4; }
+  .task-table-toolbar { @apply flex flex-wrap items-center justify-between gap-3 border-b border-border px-4 py-3; }
+  .task-table { @apply w-full text-left text-xs; }
+  .task-table th { @apply whitespace-nowrap border-b border-border bg-card/50 px-4 py-2 text-[9px] font-medium uppercase tracking-wide text-muted-foreground; }
+  .task-table td { @apply border-b border-border/60 px-4 py-3; }
+  .task-table tbody tr:last-child td { @apply border-b-0; }
+  .task-table tbody tr { @apply transition-colors hover:bg-muted/30; }
+  .task-duty-chip { @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded bg-muted px-2 py-1 text-[11px] font-medium; }
+  .task-duty-row { @apply grid items-center gap-2 border-b border-border/50 pb-3; grid-template-columns: minmax(100px, 1fr) auto; }
+  .task-duty-row > div:last-child:not(:nth-child(2)) { grid-column: 1 / -1; }
+  @media (max-width: 767px) {
+    .task-hud { @apply flex-col; }
+    .task-sidebar { @apply w-full border-b border-r-0; }
+    .task-brand { @apply h-16; }
+    .task-navigation { @apply flex flex-wrap gap-1 space-y-0; }
+    .task-navigation button { @apply w-auto; }
+    .task-sidebar-footer { @apply hidden; }
+    .task-topbar { @apply px-4; }
+    .task-topbar h1 { @apply text-xl; }
+  }
+}

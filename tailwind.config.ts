@@ -18,6 +18,8 @@ export default {
         serif: ['Playfair Display', 'serif'],
       },
       colors: {
+        success: "hsl(var(--success))",
+        info: "hsl(var(--info))",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",
