@@ -1,1 +1,4 @@
 project_id = "riffvyduwdmpzocshqds"
+
+[functions.app-gate]
+verify_jwt = false

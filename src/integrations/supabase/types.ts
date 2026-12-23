@@ -28,6 +28,7 @@ export type Database = {
           updated_at: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           badge_number: string
@@ -56,6 +57,28 @@ export type Database = {
         }
         Relationships: []
       }
+      app_access: {
+        Row: {
+          created_at: string
+          discord_id: string
+          discord_name: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          discord_id: string
+          discord_name?: string | null
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          discord_id?: string
+          discord_name?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
       cases: {
         Row: {
           case_file: string
@@ -68,6 +91,7 @@ export type Database = {
           status: string
           threat: string
         }
+        ComputedFields: never
         Insert: {
           case_file?: string
           charges?: string[] | null
@@ -99,6 +123,7 @@ export type Database = {
           status: string
           username: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id: string
@@ -118,6 +143,7 @@ export type Database = {
           expires_at: string
           token: string
         }
+        ComputedFields: never
         Insert: {
           expires_at?: string
           token: string
@@ -134,6 +160,7 @@ export type Database = {
           key: string
           window_start: string
         }
+        ComputedFields: never
         Insert: {
           attempts?: number
           key: string
@@ -164,6 +191,7 @@ export type Database = {
           user_id: string
           week_start: string
         }
+        ComputedFields: never
         Insert: {
           admin_notes?: string
           created_at?: string
@@ -206,6 +234,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -232,7 +261,7 @@ export type Database = {
       }
       task_log_approved: { Args: { _user_id: string }; Returns: boolean }
       task_log_setup_attempt: { Args: { _key: string }; Returns: boolean }
-      task_log_week: { Args: never; Returns: string }
+      task_log_week: { Args: Record<PropertyKey, never>; Returns: string }
     }
     Enums: {
       app_role: "admin" | "user"
