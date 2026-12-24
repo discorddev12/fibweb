@@ -62,20 +62,48 @@ export type Database = {
           created_at: string
           discord_id: string
           discord_name: string | null
+          head_admin: boolean
           status: string
+          task_user_id: string | null
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           discord_id: string
           discord_name?: string | null
+          head_admin?: boolean
           status?: string
+          task_user_id?: string | null
         }
         Update: {
           created_at?: string
           discord_id?: string
           discord_name?: string | null
+          head_admin?: boolean
           status?: string
+          task_user_id?: string | null
+        }
+        Relationships: []
+      }
+      app_settings: {
+        Row: {
+          events: number
+          hours: number
+          id: number
+          trainings: number
+        }
+        ComputedFields: never
+        Insert: {
+          events?: number
+          hours?: number
+          id: number
+          trainings?: number
+        }
+        Update: {
+          events?: number
+          hours?: number
+          id?: number
+          trainings?: number
         }
         Relationships: []
       }

@@ -13,3 +13,10 @@
 # Task Logs HUD Refresh
 - [x] Match the supplied sidebar, admin overview, compact table, and split personal duty panels; preserve existing behavior.
 - [x] Check admin and member desktop/mobile layouts with isolated sample records; all 19 existing tests pass.
+
+# Desktop Access Update
+- [x] Apply the exact attached private settings and access-record migration.
+- [x] Replace the desktop access function with the attached code; leave website pages and login unchanged.
+- [x] Deploy the exact function; 39 tests pass, including isolated registration, delegation, account limits, and targets. Live invalid-token rejection and private table access verified.
+- [ ] Verify real Discord desktop sign-in and account creation — waiting on an approved user’s desktop session; no live accounts were created in checks.
+- [x] Keep public signups disabled, as confirmed by the owner.
